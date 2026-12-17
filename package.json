@@ -1,0 +1,40 @@
+{
+  "name": "chofox",
+  "version": "1.0.0",
+  "description": "Chofox Desktop Browser",
+  "main": "main.js",
+  "author": "Chofox",
+  "license": "ISC",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^25.1.0"
+  },
+  "dependencies": {
+    "@adguard/tsurlfilter": "^6.0.4",
+    "cross-fetch": "^4.1.0"
+  },
+  "build": {
+    "appId": "com.chofox.browser",
+    "productName": "Chofox",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; connect-src 'self' https:; object-src 'none'; base-uri 'self';"
+  >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131a">
+  <title>Chofox</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+
+<body>
+  <header class="browser-header">
+    <div class="tab-strip">
+      <div class="brand-mark" title="Chofox">
+        <svg viewBox="0 0 48 48" aria-label="Chofox">
+          <defs>
+            <linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb04a"/>
+              <stop offset="1" stop-color="#f04438"/>
+            </linearGradient>
+          </defs>
+          <path d="M37.7 12.1A20 20 0 1 0 39 29.5h-9.1a11.6 11.6 0 1 1-.8-13.2l-6.2 6.1h17.5V5.1z"
+            fill="url(#brandGradient)"/>
+        </svg>
+      </div>
+
+      <div id="tabs" class="tabs"></div>
+
+      <button class="icon-button new-tab-button" id="newTab" title="Nova aba">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+
+      <div class="window-actions">
+        <button id="minimizeWindow" class="window-button" title="Minimizar">−</button>
+        <button id="maximizeWindow" class="window-button" title="Maximizar">□</button>
+        <button id="closeWindow" class="window-button close-window" title="Fechar">×</button>
+      </div>
+    </div>
+
+    <div class="navigation-row">
+      <div class="navigation-controls">
+        <button id="backButton" class="icon-button" title="Voltar">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button id="forwardButton" class="icon-button" title="Avançar">
+          <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <button id="reloadButton" class="icon-button" title="Recarregar">
+          <svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4.8 9A8 8 0 0 1 19 7l1 5M4 17v-5h5m10.2 3A8 8 0 0 1 5 17l-1-5"/></svg>
+        </button>
+        <button id="homeButton" class="icon-button" title="Página inicial">
+          <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+        </button>
+      </div>
+
+      <form id="addressForm" class="address-form">
+        <span class="address-security" id="securityIcon">
+          <svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        </span>
+        <input id="addressInput" type="text" autocomplete="off"
+          spellcheck="false" placeholder="Pesquisar ou digitar endereço"
+          aria-label="Pesquisar ou digitar endereço">
+        <button type="button" id="bookmarkButton"
+          class="icon-button address-bookmark" title="Adicionar aos favoritos">
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+        </button>
+      </form>
+
+      <button id="historyButton" class="icon-button toolbar-button" title="Histórico">
+        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg>
+      </button>
+      <button id="bookmarksButton" class="icon-button toolbar-button" title="Favoritos">
+        <svg viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></svg>
+      </button>
+    </div>
+
+    <div class="bookmarks-bar" id="bookmarksBar">
+      <div class="bookmarks-bar-label">Favoritos</div>
+      <div id="bookmarkShortcuts" class="bookmark-shortcuts"></div>
+    </div>
+  </header>
+
+  <main id="appContent" class="app-content">
+
+    <!-- PÁGINA INICIAL -->
+    <section id="homePage" class="internal-page home-page">
+      <div class="home-content">
+
+        <div class="home-logo">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="homeGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb04a"/>
+                <stop offset="1" stop-color="#f04438"/>
+              </linearGradient>
+            </defs>
+            <path d="M37.7 12.1A20 20 0 1 0 39 29.5h-9.1a11.6 11.6 0 1 1-.8-13.2l-6.2 6.1h17.5V5.1z"
+              fill="url(#homeGradient)"/>
+          </svg>
+          <span>Chofox</span>
+        </div>
+
+        <p class="home-tagline">
+          Explore a internet do seu jeito.
+        </p>
+
+        <form id="homeSearchForm" class="home-search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+          <input id="homeSearchInput" type="text"
+            placeholder="O que você está procurando?"
+            autocomplete="off">
+          <button type="submit">Pesquisar</button>
+        </form>
+
+        <div class="home-suggestions" id="homeSuggestions">
+          <button type="button" data-search-suggestion="notícias de hoje">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+            Notícias
+          </button>
+          <button type="button" data-search-suggestion="esportes hoje">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
+            Esportes
+          </button>
+          <button type="button" data-search-suggestion="imagens">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+            Imagens
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <h2>Acesso rápido</h2>
+            <p>Seus sites favoritos em um só lugar.</p>
+          </div>
+          <button id="addSpeedDial" class="subtle-button">
+            <span class="plus-symbol">+</span> Adicionar
+          </button>
+        </div>
+
+        <div id="speedDialGrid" class="speed-dial-grid"></div>
+        <div id="speedDialLimit" class="speed-dial-limit"></div>
+      </div>
+    </section>
+
+    <!-- CHOFOX SEARCH -->
+    <section id="searchPage" class="internal-page search-page hidden">
+
+      <div class="search-topbar">
+        <div class="search-brand">
+          <svg viewBox="0 0 48 48" aria-label="Chofox">
+            <defs>
+              <linearGradient id="searchGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb04a"/>
+                <stop offset="1" stop-color="#f04438"/>
+              </linearGradient>
+            </defs>
+            <path d="M37.7 12.1A20 20 0 1 0 39 29.5h-9.1a11.6 11.6 0 1 1-.8-13.2l-6.2 6.1h17.5V5.1z"
+              fill="url(#searchGradient)"/>
+          </svg>
+          <span>Chofox</span>
+          <small>Search</small>
+        </div>
+
+        <div class="search-top-actions">
+          <button id="themeToggle" class="icon-button"
+            type="button" title="Alternar tema" aria-label="Alternar tema">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            </svg>
+          </button>
+          <button id="searchSettingsButton" class="icon-button"
+            type="button" title="Configurações de pesquisa">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+              <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-layout" id="searchLayout">
+
+        <div class="search-main-column">
+
+          <form id="resultsSearchForm" class="results-search">
+            <svg class="results-search-icon" viewBox="0 0 24 24">
+              <circle cx="10.8" cy="10.8" r="6.8"/>
+              <path d="m16 16 5 5"/>
+            </svg>
+            <input id="resultsSearchInput" type="text"
+              autocomplete="off" spellcheck="false">
+            <button type="button" id="clearSearchInput"
+              class="search-clear-button" title="Limpar pesquisa">×</button>
+            <button type="submit" title="Pesquisar">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.8" cy="10.8" r="6.8"/>
+                <path d="m16 16 5 5"/>
+              </svg>
+            </button>
+          </form>
+
+          <nav class="search-categories" id="searchCategories"
+            aria-label="Categorias de pesquisa">
+            <button data-category="general" class="category-button active">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              Tudo
+            </button>
+            <button data-category="images" class="category-button">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg>
+              Imagens
+            </button>
+            <button data-category="videos" class="category-button">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
+              Vídeos
+            </button>
+            <button data-category="news" class="category-button">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>
+              Notícias
+            </button>
+            <button data-category="sports" class="category-button">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></svg>
+              Esportes
+            </button>
+            <button data-category="discussions" class="category-button">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/><path d="M8 9h8M8 13h5"/></svg>
+              Discussões
+            </button>
+          </nav>
+
+          <div id="searchStatus" class="search-status" aria-live="polite"></div>
+
+          <!-- RESPOSTA RÁPIDA -->
+          <section id="quickAnswer" class="quick-answer hidden">
+            <div class="quick-answer-heading">
+              <div class="quick-answer-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z"/>
+                  <path d="M12 8v5m0 3h.01"/>
+                </svg>
+              </div>
+              <div>
+                <strong>Resposta rápida</strong>
+                <span>Informações organizadas pelo Chofox</span>
+              </div>
+            </div>
+            <div id="quickAnswerContent"></div>
+            <div id="quickAnswerSources" class="quick-answer-sources"></div>
+          </section>
+
+          <!-- RESULTADOS -->
+          <div id="searchResults" class="search-results"></div>
+
+          <!-- DISCUSSÕES -->
+          <section id="discussionResults" class="discussion-results hidden">
+            <div class="content-section-heading">
+              <h2>Discussões</h2>
+              <p>Conversas e comunidades relacionadas à sua pesquisa.</p>
+            </div>
+            <div id="discussionItems"></div>
+          </section>
+
+        </div>
+
+        <!-- PAINEL ADAPTATIVO -->
+        <aside id="searchSidePanel" class="search-side-panel hidden">
+
+          <section id="sportsPanel" class="sports-panel hidden">
+            <div class="side-panel-heading">
+              <div>
+                <span class="eyebrow">CHOFOX SPORTS</span>
+                <h2 id="sportsTitle">Informações esportivas</h2>
+              </div>
+              <button id="closeSportsPanel" class="icon-button"
+                type="button" title="Fechar painel">×</button>
+            </div>
+
+            <div id="sportsTeamInfo" class="sports-team-info"></div>
+
+            <div class="sports-section">
+              <div class="sports-section-heading">
+                <h3>Próximas partidas</h3>
+                <span id="sportsUpcomingCount"></span>
+              </div>
+              <div id="sportsUpcoming" class="sports-matches"></div>
+            </div>
+
+            <div class="sports-section">
+              <h3>Resultados recentes</h3>
+              <div id="sportsRecent" class="sports-matches"></div>
+            </div>
+
+            <div class="sports-section">
+              <h3>Classificação</h3>
+              <div id="sportsStandings" class="sports-standings"></div>
+            </div>
+
+            <div class="sports-source" id="sportsSource"></div>
+          </section>
+
+          <section id="knowledgePanel" class="knowledge-panel hidden">
+            <div id="knowledgeContent"></div>
+          </section>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- BIBLIOTECA -->
+    <section id="libraryPage" class="internal-page library-page hidden">
+      <div class="library-content">
+        <div class="library-heading">
+          <div>
+            <span class="eyebrow">SUA BIBLIOTECA</span>
+            <h1 id="libraryTitle">Histórico</h1>
+            <p id="libraryDescription">Páginas que você visitou recentemente.</p>
+          </div>
+          <button id="clearHistory" class="danger-button hidden">
+            Limpar histórico
+          </button>
+        </div>
+        <div id="libraryItems" class="library-items"></div>
+      </div>
+    </section>
+
+    <!-- ERRO -->
+    <section id="errorPage" class="internal-page error-page hidden">
+      <div class="error-content">
+        <div class="error-symbol">!</div>
+        <h2>Não foi possível carregar a página</h2>
+        <p id="errorMessage">Verifique sua conexão e tente novamente.</p>
+        <button id="errorRetry" class="primary-button">Tentar novamente</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL SPEED DIAL -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <form id="speedDialForm" class="modal">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">PERSONALIZAÇÃO</span>
+          <h2>Novo atalho</h2>
+        </div>
+        <button type="button" id="closeModal"
+          class="modal-close" aria-label="Fechar">×</button>
+      </div>
+
+      <label for="shortcutTitle">Nome</label>
+      <input id="shortcutTitle" maxlength="50"
+        placeholder="Ex.: Meu site" required>
+
+      <label for="shortcutUrl">Endereço</label>
+      <input id="shortcutUrl" placeholder="https://exemplo.com" required>
+
+      <p id="modalError" class="modal-error"></p>
+
+      <div class="modal-actions">
+        <button type="button" id="cancelModal" class="subtle-button">
+          Cancelar
+        </button>
+        <button type="submit" class="primary-button">
+          Adicionar atalho
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- CONFIGURAÇÕES DE PESQUISA -->
+  <div id="searchSettingsOverlay" class="modal-overlay hidden">
+    <section class="modal search-settings-modal">
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">CHOFOX SEARCH</span>
+          <h2>Preferências</h2>
+        </div>
+        <button type="button" id="closeSearchSettings"
+          class="modal-close" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Aparência</strong>
+          <p>Escolha como o pesquisador deve aparecer.</p>
+        </div>
+        <select id="searchThemeSelect">
+          <option value="system">Sistema</option>
+          <option value="light">Claro</option>
+          <option value="dark">Escuro</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Respostas rápidas</strong>
+          <p>Mostrar informações contextuais quando disponíveis.</p>
+        </div>
+        <input id="quickAnswersToggle" type="checkbox" checked>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Discussões</strong>
+          <p>Mostrar resultados de comunidades e fóruns.</p>
+        </div>
+        <input id="discussionsToggle" type="checkbox" checked>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <strong>Pesquisa segura</strong>
+          <p>Filtrar conteúdo impróprio dos resultados.</p>
+        </div>
+        <input id="safeSearchToggle" type="checkbox" checked>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="saveSearchSettings"
+          class="primary-button">Salvar preferências</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="script.js"></script>
+  <script src="extras.js"></script>
+  <script src="mais-ui.js"></script>
+  <script src="futebol.js"></script>
+</body>
+</html>

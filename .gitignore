@@ -1,0 +1,19 @@
+# Dependências do Node / Electron (NUNCA subir isso)
+node_modules/
+
+# Pastas de build / executável (.exe) gerado pelo Electron Builder ou Forge
+dist/
+out/
+build/
+release/
+
+# Logs e arquivos temporários
+npm-debug.log*
+*.log
+.env
+
+# Arquivos do sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
